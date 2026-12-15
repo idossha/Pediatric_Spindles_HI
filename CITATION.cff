@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this repository, please cite the paper below."
 type: software
 title: "Pediatric_Spindles_HI: analysis code, main figures and tables"
-version: "2.0.0"
+version: "2.1.0"
 repository-code: "https://github.com/idossha/Pediatric_Spindles_HI"
 license: MIT
 authors:
@@ -28,8 +28,9 @@ authors:
     given-names: "Stephanie G."
 preferred-citation:
   type: article
-  title: "Anterior Fast Spindle Duration is Associated with Both Hypopnea Burden and Attentional Performance in Children"
-  status: submitted
+  title: "Anterior Spindle Duration is Associated with Both Hypopnea Burden and Attentional Performance in Children"
+  journal: "SLEEP"
+  status: in-press
   authors:
     - family-names: "Haber"
       given-names: "Ido"

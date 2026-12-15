@@ -1,6 +1,6 @@
 # Pediatric_Spindles_HI
 
-Code, summarized source data and tables for **Anterior Fast Spindle Duration is Associated with Both Hypopnea Burden and Attentional Performance in Children** (Haber et al., manuscript in revision).
+Code, summarized source data and tables for **Anterior Spindle Duration is Associated with Both Hypopnea Burden and Attentional Performance in Children** (Haber et al., SLEEP, accepted manuscript).
 
 This repository holds two things. First, what reproduces the main figures (Figures 1–6) and gives the main tables (Tables 1–3) of the paper: for each figure, the drawing script and layout and the summarized data it plots. Second, the analysis pipeline that produced those summaries from the study data. It does not contain participant-level or raw data; these are available from the corresponding author on reasonable request, as the paper's Data Availability statement describes. Supplementary figures are not included.
 

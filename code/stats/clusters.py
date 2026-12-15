@@ -7,7 +7,8 @@ permutation (one shared subject relabeling across channels), max cluster mass pe
 p = (#{null_max >= observed} + 1) / (N + 1).
 
 Inputs : COV_PATH, CHAN_PATH, METRICS_LONG.
-Output : results/tables/cluster_permutation_results.csv (the largest cluster per metric) and
+Output : results/tables/cluster_permutation_results.csv (the largest cluster per metric, with q_across_metrics:
+         Benjamini-Hochberg q of the eight cluster p values, a metric without a cluster counted as p = 1) and
          results/tables/cluster_tmaps.csv (per channel: t and p of logHI_c, and whether the channel is in that
          cluster; the maps of the HI figure), each with a provenance sidecar.
 Run    : python -m stats.clusters          (5,000 permutations x 8 metrics; slow)
@@ -32,7 +33,7 @@ from .io import (
     load_covariates,
     load_spindle_matrices,
 )
-from .regression import channel_regression
+from .regression import bh_fdr, channel_regression
 
 ALPHA = 0.05  # cluster-forming threshold: two-sided p < ALPHA per channel
 
@@ -386,7 +387,7 @@ def main() -> None:
 
     ensure_dir(TABLE_DIR)
     out_path = RESULTS_PATH
-    pd.DataFrame(
+    table = pd.DataFrame(
         rows,
         columns=[
             "metric_label",
@@ -397,7 +398,10 @@ def main() -> None:
             "peak_t",
             "p_value",
         ],
-    ).to_csv(out_path, index=False)
+    )
+    # BH across the eight HI maps; a map with no suprathreshold cluster enters as p = 1
+    table["q_across_metrics"] = bh_fdr(table["p_value"].fillna(1.0)).round(6)
+    table.to_csv(out_path, index=False)
     record(out_path, script=__file__, inputs=[COV_PATH, CHAN_PATH, METRICS_LONG])
     pd.concat(maps, ignore_index=True).to_csv(TMAPS_PATH, index=False, float_format="%.10g")
     record(TMAPS_PATH, script=__file__, inputs=[COV_PATH, CHAN_PATH, METRICS_LONG],
